@@ -22,9 +22,3 @@ hors ligne.
 suivent : ceux connectés depuis ce vATIS, puis ceux observés. vATIS ne connaît pas ta position, elle
 est lue dans vacs (Remote Control activé), sinon dans TrackAudio. Si aucun des deux ne la donne, ou si
 le terrain n'est pas dans le profil vATIS (LFMM_CTR par exemple), l'ATIS 1 est le premier connecté.
-
-## Compiler et vérifier
-
-    powershell -ExecutionPolicy Bypass -File build.ps1
-    cd tests
-    dotnet run
