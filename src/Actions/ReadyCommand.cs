@@ -20,8 +20,11 @@ public class ReadyCommand : PluginDynamicCommand
     private readonly Timer _redraw;
     private readonly RedrawTracker _tracker;
 
+    private readonly ImageKeeper _images;
+
     public ReadyCommand()
     {
+        this._images = new ImageKeeper(this.ActionImageChanged, (exception, message) => this.Plugin.Log.Warning(exception, message));
         this._redraw = new Timer(_ => this._tracker!.Run());
 
         // Only the image: without this, the name is written over it.
@@ -42,6 +45,7 @@ public class ReadyCommand : PluginDynamicCommand
 
     protected override Boolean OnLoad()
     {
+        this._images.Start();
         this.Vatis.RedrawRequested += this.RequestRedraw;
         this._tracker.Start();
         this.Plugin.Log.Info($"{AtisCount + 1} actions loaded.");
@@ -50,6 +54,7 @@ public class ReadyCommand : PluginDynamicCommand
 
     protected override Boolean OnUnload()
     {
+        this._images.Stop();
         this.Vatis.RedrawRequested -= this.RequestRedraw;
         this._redraw.Change(Timeout.Infinite, Timeout.Infinite);
         return true;
@@ -110,7 +115,10 @@ public class ReadyCommand : PluginDynamicCommand
     protected override String GetCommandDisplayName(String actionParameter, PluginImageSize imageSize) =>
         Number(actionParameter) is { } number ? $"ATIS {number}" : "vATIS status";
 
-    protected override BitmapImage? GetCommandImage(String actionParameter, PluginImageSize imageSize)
+    protected override BitmapImage? GetCommandImage(String actionParameter, PluginImageSize imageSize) =>
+        this._images.Get(actionParameter, () => this.Draw(actionParameter, imageSize));
+
+    private BitmapImage? Draw(String? actionParameter, PluginImageSize imageSize)
     {
         using var size = new BitmapBuilder(imageSize);
         return Draw(this.Vatis, actionParameter, size.Width, size.Height);

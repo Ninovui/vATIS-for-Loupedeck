@@ -3,7 +3,7 @@ name: Vatis
 displayName: vATIS
 description: Shows the ATIS letter and the QNH of the airport you control, and of the others.
 pluginFileName: VatisPlugin.dll
-version: 2.1.1
+version: 2.1.2
 author: Adapted from Neil Enns
 copyright: Based on streamdeck-vatis, Copyright (c) 2024 Neil Enns (MIT).
 pluginFolderWin: win
